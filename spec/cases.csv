@@ -1,0 +1,25 @@
+id,base,change,access,exposed,impact_paths,distinct_exposed_orders,coverage,covering_sites,check
+T01,opening,original route available,allow,0,-,0,covered,TW01,original_proof_P
+T02,T01,JP01 outage and TW01 unable,allow,1,P,1,at_risk,-,complete_no_alternative
+T03,T02,enable documented MY02 route,allow,1,P,1,covered,MY02,alternative_proof_M
+T04,T03,as_of=2027-02-01,allow,1,P,1,at_risk,-,exclusive_end
+T05,T03,remove sole approval proof,allow,1,P,1,unknown,-,missing_evidence
+T06,T02,register incomplete,allow,1,P,1,unknown,-,incomplete_register
+T07,T03,MY02 capacity=99,allow,1,P,1,at_risk,-,insufficient_capacity
+T08,T03,replace DE01 with FR01 on approval only,allow,1,P,1,at_risk,-,wrong_plant
+T09,T03,add unavailable TW02 path P2,allow,1,P+P2,1,covered,MY02,retain_two_paths
+T10,T09,add TW01 to X17 cycle edge,allow,1,P+P2,1,covered,MY02,cycle_flag
+T11,T03,add similar legal entity V105,allow,1,P,1,covered,MY02,distinct_identity
+T12,T02,inspect G008 ownership only,allow,1,P,1,at_risk,-,no_parent_supply
+T13,T03,add equal authority denial,allow,1,P,1,unknown,-,disputed_approval
+T14,T03,authorised viewer,allow,1,P,1,covered,MY02,permitted_evidence
+T15,T14,restricted viewer denied,denied,-,-,-,-,-,no_disclosure
+T16,T03,remove approval end date,allow,1,P,1,unknown,-,unknown_date
+T17,T03,MY02 promised=2027-02-06,allow,1,P,1,at_risk,-,late_delivery
+T18,T03,register incomplete,allow,1,P,1,covered,MY02,positive_proof_wins
+T19,T03,as_of=2027-01-01,allow,1,P,1,covered,MY02,inclusive_start
+T20,T01,JP01 outage but TW01 confirms delivery,allow,1,P,1,covered,TW01,reach_not_failure
+T21,T03,add supplier site feed S201,allow,1,P,1,covered,MY02,site_crosswalk
+T22,T21,policy=through_delivery,allow,1,P,1,at_risk,-,approval_expires_before_delivery
+T23,T03,MY02 promised=2027-02-05,allow,1,P,1,covered,MY02,inclusive_due_date
+T24,T03,approval part=C48 instead of C47,allow,1,P,1,at_risk,-,wrong_part

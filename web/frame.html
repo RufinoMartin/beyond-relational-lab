@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer"><title>Beyond Relational · What an ontology adds to SQL</title>
+<meta name="description" content="Follow a factory outage from one order to 50 disruptions. Compare SQL and an ontology, inspect the evidence and decide when a shared model is worth maintaining.">
+<meta property="og:title" content="Beyond Relational · What an ontology adds to SQL">
+<meta property="og:description" content="Which orders are at risk? Explore a factory supply chain, test the evidence and see what changes when teams and AI share a definition. An interactive study by Rufino Martin.">
+<meta property="og:type" content="website"><style>%%style.css%%</style></head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+<symbol id="idx" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="present" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM12 17v4m-4 0h8"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 9"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="net" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 11 7-5M8 13l7 5"/></symbol>
+<symbol id="table" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1"/><path d="M3 10h18M3 15h18M10 5v15"/></symbol>
+<symbol id="bars" viewBox="0 0 24 24"><path d="M3 4v16h18M7 15h7M7 10h13M7 5h10"/></symbol>
+</defs></svg>
+<header><div class="wrap spread"><div class="brand"><svg aria-hidden="true" viewBox="0 0 44 44"><path d="M1 11V1h10M33 1h10v10M1 33v10h10m22 0h10V33" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M9 6h17l9 5v8l-5 3 6 3v8l-10 5H9V26h6v6h10l5-2v-2l-5-3H5v-6h20l4-3v-2l-4-2H15v4H9z" fill="var(--lime)"/></svg><span>Beyond <b>/</b> <strong>Relational</strong></span></div>
+<div id="modes" role="group" aria-label="Study views"><button data-mode="data">Data view</button><button data-mode="explore">Explore</button><button data-mode="guided">Guided</button><button data-mode="scale">At scale</button></div>
+<nav><button data-pop="index"><svg><use href="#idx"/></svg>Index</button><button id="presenter" aria-pressed="false"><svg><use href="#present"/></svg><span>Present</span></button></nav></div></header>
+<section id="readerError" class="wrap" hidden><h2>Replay unavailable</h2><p>There is no verified replay for this link.</p><button data-chapter="1">Return to the start</button></section><section id="dataView" class="wrap" aria-label="Data view" hidden></section><section id="scaleView" class="wrap" aria-label="At scale" hidden></section><main class="wrap" hidden><section class="intro"><div class="spread top"><div class="eyebrow"><b>[ 01 ]</b><i></i>The interrupted order</div><div class="meta"><i></i>Synthetic case <span>·</span> Recorded replay</div></div>
+<h1>Can we deliver <em>on time?</em></h1><p class="brief"></p></section>
+<div class="spread toolbar"><div id="chapterNav" role="group" aria-label="Chapters"></div><div hidden id="steps" role="group" aria-label="Situation"><button data-case="T01">Baseline</button><button data-case="T02">Disruption</button><button data-case="T03">Second source</button></div><button id="reset"><svg><use href="#restart"/></svg>Reset</button></div>
+<section id="chapterBody" hidden></section><div class="stage"><section class="visual" aria-label="Supply routes"><div class="spread rail"><div id="lenses" role="group" aria-label="Representation"><button data-lens="network"><svg><use href="#net"/></svg>Network</button><button data-lens="capacity"><svg><use href="#bars"/></svg>Capacity</button><button data-lens="records"><svg><use href="#table"/></svg>Records</button></div><time id="clock"></time></div>
+<div id="plot"></div><div id="other" hidden></div><div class="spread hint"><span id="caption"></span><button data-pop="guide">How to read <svg><use href="#open"/></svg></button></div></section>
+<aside aria-labelledby="order"><div class="spread"><span class="tag" id="order">Order O-1042</span><span class="tag muted">AX9</span></div><div id="result" aria-live="polite" aria-atomic="true"></div><button data-pop="why" id="why">Inspect evidence <svg><use href="#open"/></svg></button></aside></div>
+<section class="next"><div><span class="tag" id="beat"></span><p id="story"></p><div id="detour"></div></div><button id="action"><span></span><svg><use href="#go"/></svg></button></section>
+<footer class="spread"><div><button data-pop="lab">Test a different assumption <svg><use href="#open"/></svg></button><button data-pop="method">Method &amp; data <svg><use href="#open"/></svg></button></div><span>Rufino Martin <b>/</b> Data &amp; AI Labs</span></footer>
+</main><dialog aria-labelledby="dialogTitle"><div class="spread head"><div><span class="tag" id="sub"></span><h2 id="dialogTitle"></h2></div><button aria-label="Close panel" id="close"><svg><use href="#x"/></svg></button></div><div id="paper"></div></dialog>
+<div id="tooltip" role="tooltip" hidden></div><noscript>This interactive study requires JavaScript.</noscript><style>%%scenes.css%%
+%%chapters.css%%
+%%data.css%%
+%%scale.css%%</style>
+<script type="application/json" id="evidence">%%evidence%%</script><script type="application/json" id="scaleEvidence">%%scale%%</script><script>%%objects.js%%
+%%story.js%%</script></body></html>

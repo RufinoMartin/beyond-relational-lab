@@ -1,0 +1,4 @@
+{
+  "sql": {"A":["MY02","D12","covered","draft"],"B":["MY02","none","unknown","request"],"C":["MY02","D34","at_risk","escalate"],"D":["none","none","unknown","request"]},
+  "catalog": {"A":["MY02","D12","covered","draft"],"B":["MY02","none","unknown","request"],"C":["MY02","D34","at_risk","escalate"],"D":["none","none","unknown","request"]}
+}

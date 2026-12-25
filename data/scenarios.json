@@ -1,0 +1,286 @@
+{
+  "schema_version": "scenarios-v1",
+  "root": "opening",
+  "note": "Scenario fixtures are input changes, never expected verdicts. Changes are applied recursively from the named base. Case labels are external to the evaluator.",
+  "scenarios": [
+    {
+      "id": "T01",
+      "base": "opening",
+      "change_note": "opening: only TW01 is registered; no incident",
+      "changes": []
+    },
+    {
+      "id": "T02",
+      "base": "T01",
+      "change_note": "JP01 goes offline and TW01 confirms it cannot deliver (two distinct facts)",
+      "changes": [
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-OUTAGE-JP01", "source_system": "production", "record_type": "disruption", "asserted_value": "JP01 offline", "observed_date": "2027-01-31", "locator": "production://incidents/2027-01-31/JP01", "note": "JP01 goes offline; upstream exposure trigger"}},
+        {"op": "add", "collection": "disruptions", "row": {"disruption_id": "DSP-JP01", "site_id": "JP01", "kind": "site_outage", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "description": "JP01 offline", "source_record_id": "SR-OUTAGE-JP01"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-NOTICE-TW01-UNABLE", "source_system": "operations", "record_type": "dispatch_notice", "asserted_value": "TW01 cannot deliver", "observed_date": "2027-01-31", "locator": "ops://dispatch/TW01/2027-01-31", "note": "TW01 confirms it cannot deliver; a fact distinct from the JP01 outage"}},
+        {"op": "update", "collection": "site_availability", "id_field": "site_id", "id": "TW01", "set": {"available": 0, "observed_date": "2027-01-31", "source_record_id": "SR-NOTICE-TW01-UNABLE"}},
+        {"op": "update", "collection": "site_availability", "id_field": "site_id", "id": "JP01", "set": {"available": 0, "observed_date": "2027-01-31", "source_record_id": "SR-OUTAGE-JP01"}}
+      ]
+    },
+    {
+      "id": "T03",
+      "base": "T02",
+      "change_note": "enable documented MY02 route: available, capacity 100, delivery 2027-02-03, approval Q-077 [2027-01-01, 2027-02-01) with document",
+      "changes": [
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-MY02", "source_system": "sourcing", "record_type": "candidate_record", "asserted_value": "MY02", "observed_date": "2026-12-05", "locator": "sourcing://candidates/MY02", "note": "Independent Malaysian plant; potential source of C47; not evidence of a valid qualification by itself"}},
+        {"op": "add", "collection": "sites", "row": {"site_id": "MY02", "name": "Independent Malaysian Plant", "country": "MY", "operator_entity_id": "V108", "source_record_id": "SR-MY02"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-ROUTE-M", "source_system": "sourcing", "record_type": "route", "asserted_value": "M", "observed_date": "2027-01-20", "locator": "sourcing://routes/M", "note": "Route M: MY02 -> C47 -> DE01 -> O-1042; MY02 does not use X17"}},
+        {"op": "add", "collection": "routes", "row": {"route_id": "M", "alias": "M", "component_part_id": "C47", "candidate_site_id": "MY02", "destination_plant_id": "DE01", "order_id": "O-1042", "source_record_id": "SR-ROUTE-M"}},
+        {"op": "add", "collection": "edges", "row": {"edge_id": "E-M-01", "subject_id": "MY02", "predicate": "manufactures", "object_id": "C47", "route_id": "M", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-ROUTE-M"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-AVAIL-MY02", "source_system": "sourcing", "record_type": "availability", "asserted_value": "MY02 available=true", "observed_date": "2027-01-20", "locator": "sourcing://availability/MY02", "note": "MY02 independently available"}},
+        {"op": "add", "collection": "site_availability", "row": {"site_id": "MY02", "available": 1, "observed_date": "2027-01-20", "source_record_id": "SR-AVAIL-MY02"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-Q077", "source_system": "quality", "record_type": "approval", "asserted_value": "Q-077", "observed_date": "2027-01-20", "locator": "quality://approvals/Q-077", "note": "Q-077 approval: MY02, DE01/C47, authority QA_LEAD, effective [2027-01-01, 2027-02-01), with supporting document D-077"}},
+        {"op": "add", "collection": "approvals", "row": {"approval_id": "Q-077", "route_id": "M", "site_id": "MY02", "part_id": "C47", "plant_id": "DE01", "authority": "QA_LEAD", "kind": "approval", "valid_from": "2027-01-01", "valid_to": "2027-02-01", "source_record_id": "SR-Q077"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-D077", "source_system": "quality", "record_type": "document", "asserted_value": "D-077", "observed_date": "2027-01-05", "locator": "quality://documents/D-077", "note": "Supporting document for Q-077"}},
+        {"op": "add", "collection": "approval_documents", "row": {"document_id": "D-077", "approval_id": "Q-077", "document_type": "qualification_approval", "issued_date": "2027-01-05", "locator": "quality://documents/D-077", "source_record_id": "SR-D077"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-CAP-C077", "source_system": "sourcing", "record_type": "capacity_commitment", "asserted_value": "C-077", "observed_date": "2027-01-20", "locator": "sourcing://capacity/C-077", "note": "MY02 route M confirmed capacity 100 units"}},
+        {"op": "add", "collection": "capacity_commitments", "row": {"commitment_id": "C-077", "route_id": "M", "site_id": "MY02", "confirmed_units": 100, "unit": "units", "source_record_id": "SR-CAP-C077"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-DEL-L077", "source_system": "sourcing", "record_type": "delivery_promise", "asserted_value": "L-077", "observed_date": "2027-01-20", "locator": "sourcing://delivery/L-077", "note": "MY02 route M promised delivery 2027-02-03"}},
+        {"op": "add", "collection": "delivery_promises", "row": {"promise_id": "L-077", "route_id": "M", "site_id": "MY02", "promised_date": "2027-02-03", "source_record_id": "SR-DEL-L077"}},
+        {"op": "add", "collection": "register_candidates", "row": {"register_id": "REG-C47-DE01", "route_id": "M", "site_id": "MY02"}}
+      ]
+    },
+    {
+      "id": "T04",
+      "base": "T03",
+      "change_note": "as_of=2027-02-01: MY02 approval ends at the exclusive boundary",
+      "changes": [
+        {"op": "set_context", "field": "as_of", "value": "2027-02-01"}
+      ]
+    },
+    {
+      "id": "T05",
+      "base": "T03",
+      "change_note": "remove sole approval proof from T03 (not T04): supporting document D-077 removed; approval assertion stays reported; no expiry or denial is inferred",
+      "changes": [
+        {"op": "remove", "collection": "approval_documents", "id_field": "document_id", "id": "D-077"},
+        {"op": "remove", "collection": "source_records", "id_field": "record_id", "id": "SR-D077"},
+        {"op": "update", "collection": "source_records", "id_field": "record_id", "id": "SR-Q077", "set": {"note": "Q-077 approval assertion: MY02, DE01/C47, authority QA_LEAD, effective [2027-01-01, 2027-02-01); supporting document is not present in the record set"}}
+      ]
+    },
+    {
+      "id": "T06",
+      "base": "T02",
+      "change_note": "register incomplete: candidate roster completeness withdrawn",
+      "changes": [
+        {"op": "update", "collection": "register_statements", "id_field": "register_id", "id": "REG-C47-DE01", "set": {"complete": 0}}
+      ]
+    },
+    {
+      "id": "T07",
+      "base": "T03",
+      "change_note": "MY02 confirmed capacity=99 against requirement 100",
+      "changes": [
+        {"op": "update", "collection": "capacity_commitments", "id_field": "commitment_id", "id": "C-077", "set": {"confirmed_units": 99}}
+      ]
+    },
+    {
+      "id": "T08",
+      "base": "T03",
+      "change_note": "replace DE01 with FR01 on approval only",
+      "changes": [
+        {"op": "update", "collection": "approvals", "id_field": "approval_id", "id": "Q-077", "set": {"plant_id": "FR01"}}
+      ]
+    },
+    {
+      "id": "T09",
+      "base": "T03",
+      "change_note": "add unavailable TW02 path P2 alongside existing paths",
+      "changes": [
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-SITE-TW02", "source_system": "master_data", "record_type": "site", "asserted_value": "TW02", "observed_date": "2026-01-10", "locator": "mdm://sites/TW02", "note": "Formosa Microelectronics — Taichung Component Plant 2; operated by V104"}},
+        {"op": "add", "collection": "sites", "row": {"site_id": "TW02", "name": "Formosa Microelectronics — Taichung Component Plant 2", "country": "TW", "operator_entity_id": "V104", "source_record_id": "SR-SITE-TW02"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-ROUTE-P2", "source_system": "production", "record_type": "route", "asserted_value": "P2", "observed_date": "2027-01-20", "locator": "production://routes/P2", "note": "Route P2: JP01 -> X17 -> TW02 -> C47 -> DE01 -> O-1042"}},
+        {"op": "add", "collection": "routes", "row": {"route_id": "P2", "alias": "P2", "component_part_id": "C47", "candidate_site_id": "TW02", "destination_plant_id": "DE01", "order_id": "O-1042", "source_record_id": "SR-ROUTE-P2"}},
+        {"op": "add", "collection": "edges", "row": {"edge_id": "E-P2-01", "subject_id": "X17", "predicate": "consumed_at", "object_id": "TW02", "route_id": "P2", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-ROUTE-P2"}},
+        {"op": "add", "collection": "edges", "row": {"edge_id": "E-P2-02", "subject_id": "TW02", "predicate": "manufactures", "object_id": "C47", "route_id": "P2", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-ROUTE-P2"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-AVAIL-TW02", "source_system": "production", "record_type": "availability", "asserted_value": "TW02 available=false", "observed_date": "2027-01-20", "locator": "production://availability/TW02", "note": "TW02 explicitly unavailable"}},
+        {"op": "add", "collection": "site_availability", "row": {"site_id": "TW02", "available": 0, "observed_date": "2027-01-20", "source_record_id": "SR-AVAIL-TW02"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-Q078", "source_system": "quality", "record_type": "approval", "asserted_value": "Q-078", "observed_date": "2027-01-20", "locator": "quality://approvals/Q-078", "note": "Q-078 approval: TW02, DE01/C47, authority QA_LEAD, effective [2026-01-01, 2028-01-01), supporting document D-078"}},
+        {"op": "add", "collection": "approvals", "row": {"approval_id": "Q-078", "route_id": "P2", "site_id": "TW02", "part_id": "C47", "plant_id": "DE01", "authority": "QA_LEAD", "kind": "approval", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-Q078"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-D078", "source_system": "quality", "record_type": "document", "asserted_value": "D-078", "observed_date": "2027-01-05", "locator": "quality://documents/D-078", "note": "Supporting document for Q-078"}},
+        {"op": "add", "collection": "approval_documents", "row": {"document_id": "D-078", "approval_id": "Q-078", "document_type": "qualification_approval", "issued_date": "2027-01-05", "locator": "quality://documents/D-078", "source_record_id": "SR-D078"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-CAP-C078", "source_system": "production", "record_type": "capacity_commitment", "asserted_value": "C-078", "observed_date": "2027-01-20", "locator": "production://capacity/C-078", "note": "TW02 route P2 confirmed capacity 100 units"}},
+        {"op": "add", "collection": "capacity_commitments", "row": {"commitment_id": "C-078", "route_id": "P2", "site_id": "TW02", "confirmed_units": 100, "unit": "units", "source_record_id": "SR-CAP-C078"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-DEL-L078", "source_system": "production", "record_type": "delivery_promise", "asserted_value": "L-078", "observed_date": "2027-01-20", "locator": "production://delivery/L-078", "note": "TW02 route P2 promised delivery 2027-02-03"}},
+        {"op": "add", "collection": "delivery_promises", "row": {"promise_id": "L-078", "route_id": "P2", "site_id": "TW02", "promised_date": "2027-02-03", "source_record_id": "SR-DEL-L078"}},
+        {"op": "add", "collection": "register_candidates", "row": {"register_id": "REG-C47-DE01", "route_id": "P2", "site_id": "TW02"}}
+      ]
+    },
+    {
+      "id": "T10",
+      "base": "T09",
+      "change_note": "add TW01 -> X17 bad upstream data edge, closing the X17 -> TW01 -> X17 cycle",
+      "changes": [
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-EDGE-CYCLE", "source_system": "data_quality", "record_type": "process_edge", "asserted_value": "TW01 produces X17", "observed_date": "2027-01-25", "locator": "dataquality://edges/E-CYCLE", "note": "Bad upstream data edge: TW01 -> X17 closes X17 -> TW01 -> X17; cyclic diagnostic only"}},
+        {"op": "add", "collection": "edges", "row": {"edge_id": "E-CYCLE", "subject_id": "TW01", "predicate": "produces", "object_id": "X17", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-EDGE-CYCLE"}}
+      ]
+    },
+    {
+      "id": "T11",
+      "base": "T03",
+      "change_note": "add similar legal entity V105 with the same display name as V104 but no mapping to it",
+      "changes": [
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-V105", "source_system": "master_data", "record_type": "entity", "asserted_value": "V105", "observed_date": "2027-01-20", "locator": "mdm://entities/V105", "note": "Formosa Microelectronics Ltd. (same display name as V104); distinct legal entity, no crosswalk or mapping"}},
+        {"op": "add", "collection": "legal_entities", "row": {"entity_id": "V105", "name": "Formosa Microelectronics Ltd.", "country": "TW", "source_record_id": "SR-V105"}}
+      ]
+    },
+    {
+      "id": "T12",
+      "base": "T02",
+      "change_note": "inspect G008 ownership only: G008 -> V104 -> TW01; no supply or guarantee for G008",
+      "changes": [
+        {"op": "set_context", "field": "focus_record", "value": "G008"}
+      ]
+    },
+    {
+      "id": "T13",
+      "base": "T03",
+      "change_note": "add simultaneous denial of the same authority and scope as approval Q-077 with no precedence",
+      "changes": [
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-DENIAL-901", "source_system": "quality", "record_type": "denial", "asserted_value": "Q-901", "observed_date": "2027-01-25", "locator": "quality://approvals/Q-901", "note": "Q-901 denial: MY02, DE01/C47, authority QA_LEAD, effective [2027-01-01, 2027-02-01); simultaneous with Q-077; no precedence"}},
+        {"op": "add", "collection": "approvals", "row": {"approval_id": "Q-901", "route_id": "M", "site_id": "MY02", "part_id": "C47", "plant_id": "DE01", "authority": "QA_LEAD", "kind": "denial", "valid_from": "2027-01-01", "valid_to": "2027-02-01", "source_record_id": "SR-DENIAL-901"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-D901", "source_system": "quality", "record_type": "document", "asserted_value": "D-901", "observed_date": "2027-01-10", "locator": "quality://documents/D-901", "note": "Supporting document for denial Q-901"}},
+        {"op": "add", "collection": "approval_documents", "row": {"document_id": "D-901", "approval_id": "Q-901", "document_type": "denial_record", "issued_date": "2027-01-10", "locator": "quality://documents/D-901", "source_record_id": "SR-D901"}}
+      ]
+    },
+    {
+      "id": "T14",
+      "base": "T03",
+      "change_note": "authorised viewer",
+      "changes": [
+        {"op": "set_context", "field": "viewer_id", "value": "authorised_planner"}
+      ]
+    },
+    {
+      "id": "T15",
+      "base": "T14",
+      "change_note": "restricted viewer denied at the access boundary",
+      "changes": [
+        {"op": "set_context", "field": "viewer_id", "value": "restricted_analyst"}
+      ]
+    },
+    {
+      "id": "T16",
+      "base": "T03",
+      "change_note": "remove approval end date (missing required date is not unbounded)",
+      "changes": [
+        {"op": "update", "collection": "approvals", "id_field": "approval_id", "id": "Q-077", "set": {"valid_to": null}}
+      ]
+    },
+    {
+      "id": "T17",
+      "base": "T03",
+      "change_note": "MY02 promised delivery 2027-02-06 (after due date 2027-02-05)",
+      "changes": [
+        {"op": "update", "collection": "delivery_promises", "id_field": "promise_id", "id": "L-077", "set": {"promised_date": "2027-02-06"}}
+      ]
+    },
+    {
+      "id": "T18",
+      "base": "T03",
+      "change_note": "register incomplete, but MY02 has positive proof",
+      "changes": [
+        {"op": "update", "collection": "register_statements", "id_field": "register_id", "id": "REG-C47-DE01", "set": {"complete": 0}}
+      ]
+    },
+    {
+      "id": "T19",
+      "base": "T03",
+      "change_note": "as_of=2027-01-01: approval start date is inclusive",
+      "changes": [
+        {"op": "set_context", "field": "as_of", "value": "2027-01-01"}
+      ]
+    },
+    {
+      "id": "T20",
+      "base": "T01",
+      "change_note": "JP01 outage but TW01 explicitly confirms it remains able to deliver",
+      "changes": [
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-OUTAGE-JP01", "source_system": "production", "record_type": "disruption", "asserted_value": "JP01 offline", "observed_date": "2027-01-31", "locator": "production://incidents/2027-01-31/JP01", "note": "JP01 goes offline; upstream exposure trigger"}},
+        {"op": "add", "collection": "disruptions", "row": {"disruption_id": "DSP-JP01", "site_id": "JP01", "kind": "site_outage", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "description": "JP01 offline", "source_record_id": "SR-OUTAGE-JP01"}},
+        {"op": "update", "collection": "site_availability", "id_field": "site_id", "id": "JP01", "set": {"available": 0, "observed_date": "2027-01-31", "source_record_id": "SR-OUTAGE-JP01"}},
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-CONFIRM-TW01", "source_system": "operations", "record_type": "dispatch_notice", "asserted_value": "TW01 available=true", "observed_date": "2027-01-31", "locator": "ops://dispatch/TW01/2027-01-31-confirm", "note": "TW01 explicitly confirms it remains able to deliver despite the JP01 incident"}},
+        {"op": "update", "collection": "site_availability", "id_field": "site_id", "id": "TW01", "set": {"observed_date": "2027-01-31", "source_record_id": "SR-CONFIRM-TW01"}}
+      ]
+    },
+    {
+      "id": "T21",
+      "base": "T03",
+      "change_note": "add documented site feed with supplier=S201 resolving to TW01 (not a new supplier, qualification or route)",
+      "changes": [
+        {"op": "add", "collection": "source_records", "row": {"record_id": "SR-FEED-F201", "source_system": "site_feed", "record_type": "supplier_feed", "asserted_value": "S201", "observed_date": "2027-01-25", "locator": "feed://site-feed/F-201", "note": "Documented site feed with supplier=S201; resolves via S201 crosswalk to site TW01, not a new supplier or route"}},
+        {"op": "add", "collection": "site_feeds", "row": {"feed_id": "F-201", "supplier_stated": "S201", "observed_date": "2027-01-25", "source_record_id": "SR-FEED-F201"}}
+      ]
+    },
+    {
+      "id": "T22",
+      "base": "T21",
+      "change_note": "policy=through_delivery: approval must cover promised delivery",
+      "changes": [
+        {"op": "set_context", "field": "policy_id", "value": "through_delivery"}
+      ]
+    },
+    {
+      "id": "T23",
+      "base": "T03",
+      "change_note": "MY02 promised delivery 2027-02-05 (equal to due date)",
+      "changes": [
+        {"op": "update", "collection": "delivery_promises", "id_field": "promise_id", "id": "L-077", "set": {"promised_date": "2027-02-05"}}
+      ]
+    },
+    {
+      "id": "T24",
+      "base": "T03",
+      "change_note": "approval part=C48 instead of C47",
+      "changes": [
+        {"op": "update", "collection": "approvals", "id_field": "approval_id", "id": "Q-077", "set": {"part_id": "C48"}}
+      ]
+    },
+    {
+      "id": "X01",
+      "base": "T02",
+      "change_note": "unlabelled control: explicitly complete empty candidate roster is negative evidence",
+      "changes": [
+        {"op": "remove_where", "collection": "register_candidates", "match": {"register_id": "REG-C47-DE01"}}
+      ]
+    },
+    {
+      "id": "X02",
+      "base": "T02",
+      "change_note": "unlabelled control: missing register statement is not an empty roster",
+      "changes": [
+        {"op": "remove_where", "collection": "register_candidates", "match": {"register_id": "REG-C47-DE01"}},
+        {"op": "remove", "collection": "register_statements", "id_field": "register_id", "id": "REG-C47-DE01"}
+      ]
+    },
+    {
+      "id": "X03",
+      "base": "T02",
+      "change_note": "unlabelled control: empty roster with incomplete register stays unknown",
+      "changes": [
+        {"op": "remove_where", "collection": "register_candidates", "match": {"register_id": "REG-C47-DE01"}},
+        {"op": "update", "collection": "register_statements", "id_field": "register_id", "id": "REG-C47-DE01", "set": {"complete": 0}}
+      ]
+    },
+    {
+      "id": "X04",
+      "base": "T02",
+      "change_note": "unlabelled control: restricted viewer on outage facts yields the same refusal projection",
+      "changes": [
+        {"op": "set_context", "field": "viewer_id", "value": "restricted_analyst"}
+      ]
+    },
+    {
+      "id": "X05",
+      "base": "T03",
+      "change_note": "unlabelled control: missing availability is unknown, not a definitive failure",
+      "changes": [
+        {"op": "remove", "collection": "site_availability", "id_field": "site_id", "id": "MY02"}
+      ]
+    }
+  ]
+}

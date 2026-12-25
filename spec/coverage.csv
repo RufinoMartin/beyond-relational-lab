@@ -1,0 +1,9 @@
+any_pass,any_unknown,complete,coverage
+0,0,0,unknown
+0,0,1,at_risk
+0,1,0,unknown
+0,1,1,unknown
+1,0,0,covered
+1,0,1,covered
+1,1,0,covered
+1,1,1,covered

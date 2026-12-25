@@ -1,0 +1,136 @@
+{
+  "schema_version": "fixture-v1",
+  "fixture_version": "factory-v1",
+  "note": "Original synthetic source records for the Beyond Relational factory pilot. No expected verdicts are stored here.",
+  "defaults": {
+    "as_of": "2027-01-31",
+    "policy_id": "decision",
+    "viewer_id": "authorised_planner",
+    "order_id": "O-1042",
+    "focus_record": null
+  },
+  "policies": [
+    {
+      "policy_id": "decision",
+      "label": "Decision-date approval policy",
+      "description": "Approval must cover the decision date: start <= as_of < end.",
+      "window_start_inclusive": 1,
+      "window_end_exclusive": 1,
+      "require_through_delivery": 0
+    },
+    {
+      "policy_id": "through_delivery",
+      "label": "Approval through promised delivery policy",
+      "description": "Approval must cover the decision date and also the promised delivery date: start <= promised_delivery < end.",
+      "window_start_inclusive": 1,
+      "window_end_exclusive": 1,
+      "require_through_delivery": 1
+    }
+  ],
+  "viewers": [
+    {"viewer_id": "authorised_planner", "label": "Authorised planner"},
+    {"viewer_id": "restricted_analyst", "label": "Restricted analyst"}
+  ],
+  "viewer_access": [
+    {"viewer_id": "authorised_planner", "order_id": "O-1042", "access": "allow"},
+    {"viewer_id": "restricted_analyst", "order_id": "O-1042", "access": "denied"}
+  ],
+  "legal_entities": [
+    {"entity_id": "V104", "name": "Formosa Microelectronics Ltd.", "country": "TW", "source_record_id": "SR-V104"},
+    {"entity_id": "G008", "name": "Formosa Industrial Holdings Pte Ltd", "country": "SG", "source_record_id": "SR-G008"},
+    {"entity_id": "V106", "name": "Nordwerk Automation GmbH", "country": "DE", "source_record_id": "SR-V106"},
+    {"entity_id": "V107", "name": "Kensei Chemicals K.K.", "country": "JP", "source_record_id": "SR-V107"},
+    {"entity_id": "V108", "name": "MyKem Sourcing Sdn Bhd", "country": "MY", "source_record_id": "SR-V108"}
+  ],
+  "sites": [
+    {"site_id": "TW01", "name": "Formosa Microelectronics — Taichung Plant", "country": "TW", "operator_entity_id": "V104", "source_record_id": "SR-SITE-TW01"},
+    {"site_id": "JP01", "name": "Kensei Chemicals — Japan Plant", "country": "JP", "operator_entity_id": "V107", "source_record_id": "SR-SITE-JP01"},
+    {"site_id": "DE01", "name": "Nordwerk Automation — Ingolstadt Plant", "country": "DE", "operator_entity_id": "V106", "source_record_id": "SR-SITE-DE01"},
+    {"site_id": "FR01", "name": "Nordwerk Automation — Lyon Plant", "country": "FR", "operator_entity_id": "V106", "source_record_id": "SR-SITE-FR01"}
+  ],
+  "site_aliases": [
+    {"alias_code": "S201", "site_id": "TW01", "source_system": "engineering", "note": "Engineering site code crosswalked to site TW01; not a separate legal entity", "source_record_id": "SR-ALIAS-S201"}
+  ],
+  "ownership": [
+    {"parent_entity_id": "G008", "child_entity_id": "V104", "relation": "controlling_ownership", "valid_from": "2020-01-01", "valid_to": "2030-01-01", "source_record_id": "SR-G008"}
+  ],
+  "parts": [
+    {"part_id": "X17", "name": "Active chemical X17", "unit": "kg", "source_record_id": "SR-PART-X17"},
+    {"part_id": "C47", "name": "Controller component C47", "unit": "units", "source_record_id": "SR-PART-C47"},
+    {"part_id": "C48", "name": "Controller component C48", "unit": "units", "source_record_id": "SR-PART-C48"},
+    {"part_id": "AX9", "name": "Controller AX9", "unit": "units", "source_record_id": "SR-PART-AX9"}
+  ],
+  "orders": [
+    {"order_id": "O-1042", "customer_entity_id": "V106", "plant_id": "DE01", "product_part_id": "AX9", "quantity": 100, "due_date": "2027-02-05", "source_record_id": "SR-O1042"}
+  ],
+  "order_requirements": [
+    {"order_id": "O-1042", "component_part_id": "C47", "quantity": 100, "unit": "units", "source_record_id": "SR-REQ-O1042"}
+  ],
+  "routes": [
+    {"route_id": "P", "alias": "P", "component_part_id": "C47", "candidate_site_id": "TW01", "destination_plant_id": "DE01", "order_id": "O-1042", "source_record_id": "SR-ROUTE-P"}
+  ],
+  "edges": [
+    {"edge_id": "E-01", "subject_id": "JP01", "predicate": "produces", "object_id": "X17", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-EDGE-P-UPSTREAM"},
+    {"edge_id": "E-02", "subject_id": "X17", "predicate": "consumed_at", "object_id": "TW01", "route_id": "P", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-EDGE-P-X17-TW01"},
+    {"edge_id": "E-03", "subject_id": "TW01", "predicate": "manufactures", "object_id": "C47", "route_id": "P", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-EDGE-P-TW01-C47"},
+    {"edge_id": "E-04", "subject_id": "C47", "predicate": "required_at", "object_id": "DE01", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-EDGE-C47-DE01"},
+    {"edge_id": "E-05", "subject_id": "DE01", "predicate": "assembles", "object_id": "O-1042", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-EDGE-DE01-O1042"}
+  ],
+  "approvals": [
+    {"approval_id": "Q-001", "route_id": "P", "site_id": "TW01", "part_id": "C47", "plant_id": "DE01", "authority": "QA_LEAD", "kind": "approval", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-Q001"}
+  ],
+  "approval_documents": [
+    {"document_id": "D-001", "approval_id": "Q-001", "document_type": "qualification_approval", "issued_date": "2026-06-01", "locator": "quality://documents/D-001", "source_record_id": "SR-D001"}
+  ],
+  "capacity_commitments": [
+    {"commitment_id": "C-001", "route_id": "P", "site_id": "TW01", "confirmed_units": 100, "unit": "units", "source_record_id": "SR-CAP-C001"}
+  ],
+  "delivery_promises": [
+    {"promise_id": "L-001", "route_id": "P", "site_id": "TW01", "promised_date": "2027-02-03", "source_record_id": "SR-DEL-L001"}
+  ],
+  "site_availability": [
+    {"site_id": "TW01", "available": 1, "observed_date": "2027-01-15", "source_record_id": "SR-AVAIL-TW01"},
+    {"site_id": "JP01", "available": 1, "observed_date": "2027-01-15", "source_record_id": "SR-AVAIL-JP01"}
+  ],
+  "disruptions": [],
+  "register_statements": [
+    {"register_id": "REG-C47-DE01", "part_id": "C47", "plant_id": "DE01", "viewer_id": "authorised_planner", "complete": 1, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-REG-01"}
+  ],
+  "register_candidates": [
+    {"register_id": "REG-C47-DE01", "route_id": "P", "site_id": "TW01"}
+  ],
+  "site_feeds": [],
+  "source_records": [
+    {"record_id": "SR-V104", "source_system": "procurement", "record_type": "supplier_record", "asserted_value": "V104", "observed_date": "2026-11-15", "locator": "procurement://suppliers/V104", "note": "Formosa Microelectronics Ltd., Taiwan; legal entity; operator of TW01"},
+    {"record_id": "SR-S201", "source_system": "engineering", "record_type": "site_record", "asserted_value": "S201", "observed_date": "2026-11-20", "locator": "engineering://sites/S201", "note": "Formosa Microelectronics — Taichung Plant; site crosswalk to TW01; not a second company"},
+    {"record_id": "SR-ALIAS-S201", "source_system": "engineering", "record_type": "crosswalk", "asserted_value": "S201", "observed_date": "2026-11-20", "locator": "engineering://crosswalks/S201", "note": "S201 resolves to site TW01"},
+    {"record_id": "SR-G008", "source_system": "finance", "record_type": "ownership_record", "asserted_value": "G008", "observed_date": "2026-11-18", "locator": "finance://entities/G008", "note": "Formosa Industrial Holdings Pte Ltd, Singapore; parent of V104; not a qualified source or guarantor"},
+    {"record_id": "SR-JP01", "source_system": "production", "record_type": "source_record", "asserted_value": "JP01", "observed_date": "2026-12-01", "locator": "production://sources/JP01", "note": "Kensei Chemicals, Japan; source of X17; reachability does not imply a contractual counterparty"},
+    {"record_id": "SR-O1042", "source_system": "orders", "record_type": "order_record", "asserted_value": "O-1042", "observed_date": "2026-12-10", "locator": "orders://orders/O-1042", "note": "Nordwerk Automation, Germany; build 100 AX9 controllers at DE01; due 2027-02-05"},
+    {"record_id": "SR-REQ-O1042", "source_system": "orders", "record_type": "requirement", "asserted_value": "O-1042:C47=100", "observed_date": "2026-12-10", "locator": "orders://orders/O-1042/requirements", "note": "Each AX9 requires one C47; 100 C47 required; no inventory, no split sourcing, no competing orders"},
+    {"record_id": "SR-V106", "source_system": "master_data", "record_type": "entity", "asserted_value": "V106", "observed_date": "2026-01-10", "locator": "mdm://entities/V106", "note": "Nordwerk Automation GmbH, Germany"},
+    {"record_id": "SR-V107", "source_system": "master_data", "record_type": "entity", "asserted_value": "V107", "observed_date": "2026-01-10", "locator": "mdm://entities/V107", "note": "Kensei Chemicals K.K., Japan"},
+    {"record_id": "SR-V108", "source_system": "master_data", "record_type": "entity", "asserted_value": "V108", "observed_date": "2026-01-10", "locator": "mdm://entities/V108", "note": "MyKem Sourcing Sdn Bhd, Malaysia"},
+    {"record_id": "SR-SITE-TW01", "source_system": "master_data", "record_type": "site", "asserted_value": "TW01", "observed_date": "2026-01-10", "locator": "mdm://sites/TW01", "note": "Formosa Microelectronics — Taichung Plant; operated by V104"},
+    {"record_id": "SR-SITE-JP01", "source_system": "master_data", "record_type": "site", "asserted_value": "JP01", "observed_date": "2026-01-10", "locator": "mdm://sites/JP01", "note": "Kensei Chemicals — Japan Plant; operated by V107"},
+    {"record_id": "SR-SITE-DE01", "source_system": "master_data", "record_type": "site", "asserted_value": "DE01", "observed_date": "2026-01-10", "locator": "mdm://sites/DE01", "note": "Nordwerk Automation — Ingolstadt Plant; operated by V106"},
+    {"record_id": "SR-SITE-FR01", "source_system": "master_data", "record_type": "site", "asserted_value": "FR01", "observed_date": "2026-01-10", "locator": "mdm://sites/FR01", "note": "Nordwerk Automation — Lyon Plant; operated by V106"},
+    {"record_id": "SR-PART-X17", "source_system": "master_data", "record_type": "part", "asserted_value": "X17", "observed_date": "2026-01-10", "locator": "mdm://parts/X17", "note": "Active chemical X17; unit kg"},
+    {"record_id": "SR-PART-C47", "source_system": "master_data", "record_type": "part", "asserted_value": "C47", "observed_date": "2026-01-10", "locator": "mdm://parts/C47", "note": "Controller component C47; unit units"},
+    {"record_id": "SR-PART-C48", "source_system": "master_data", "record_type": "part", "asserted_value": "C48", "observed_date": "2026-01-10", "locator": "mdm://parts/C48", "note": "Controller component C48; unit units"},
+    {"record_id": "SR-PART-AX9", "source_system": "master_data", "record_type": "part", "asserted_value": "AX9", "observed_date": "2026-01-10", "locator": "mdm://parts/AX9", "note": "Controller AX9; unit units"},
+    {"record_id": "SR-ROUTE-P", "source_system": "production", "record_type": "route", "asserted_value": "P", "observed_date": "2026-12-01", "locator": "production://routes/P", "note": "Route P: JP01 -> X17 -> TW01 -> C47 -> DE01 -> O-1042"},
+    {"record_id": "SR-EDGE-P-UPSTREAM", "source_system": "production", "record_type": "process_edge", "asserted_value": "JP01 produces X17", "observed_date": "2026-12-01", "locator": "production://process/E-01", "note": "JP01 produces X17"},
+    {"record_id": "SR-EDGE-P-X17-TW01", "source_system": "production", "record_type": "process_edge", "asserted_value": "X17 consumed_at TW01", "observed_date": "2026-12-01", "locator": "production://process/E-02", "note": "X17 consumed at TW01 (route P)"},
+    {"record_id": "SR-EDGE-P-TW01-C47", "source_system": "production", "record_type": "process_edge", "asserted_value": "TW01 manufactures C47", "observed_date": "2026-12-01", "locator": "production://process/E-03", "note": "TW01 manufactures C47 (route P)"},
+    {"record_id": "SR-EDGE-C47-DE01", "source_system": "orders", "record_type": "process_edge", "asserted_value": "C47 required_at DE01", "observed_date": "2026-12-10", "locator": "orders://process/E-04", "note": "C47 required at DE01 for AX9 build"},
+    {"record_id": "SR-EDGE-DE01-O1042", "source_system": "orders", "record_type": "process_edge", "asserted_value": "DE01 assembles O-1042", "observed_date": "2026-12-10", "locator": "orders://process/E-05", "note": "DE01 assembles controllers for O-1042"},
+    {"record_id": "SR-AVAIL-TW01", "source_system": "operations", "record_type": "dispatch_status", "asserted_value": "TW01 available=true", "observed_date": "2027-01-15", "locator": "ops://dispatch/TW01/2027-01-15", "note": "TW01 is available and approved throughout the test dates; promises delivery 2027-02-03"},
+    {"record_id": "SR-AVAIL-JP01", "source_system": "operations", "record_type": "dispatch_status", "asserted_value": "JP01 available=true", "observed_date": "2027-01-15", "locator": "ops://dispatch/JP01/2027-01-15", "note": "JP01 operating normally at baseline"},
+    {"record_id": "SR-Q001", "source_system": "quality", "record_type": "approval", "asserted_value": "Q-001", "observed_date": "2026-06-01", "locator": "quality://approvals/Q-001", "note": "Q-001 approval: TW01, DE01/C47, authority QA_LEAD, effective [2026-01-01, 2028-01-01), supporting document D-001"},
+    {"record_id": "SR-D001", "source_system": "quality", "record_type": "document", "asserted_value": "D-001", "observed_date": "2026-06-01", "locator": "quality://documents/D-001", "note": "Supporting document for Q-001"},
+    {"record_id": "SR-CAP-C001", "source_system": "sourcing", "record_type": "capacity_commitment", "asserted_value": "C-001", "observed_date": "2027-01-10", "locator": "sourcing://capacity/C-001", "note": "TW01 route P confirmed capacity 100 units"},
+    {"record_id": "SR-DEL-L001", "source_system": "sourcing", "record_type": "delivery_promise", "asserted_value": "L-001", "observed_date": "2027-01-10", "locator": "sourcing://delivery/L-001", "note": "TW01 route P promised delivery 2027-02-03"},
+    {"record_id": "SR-REG-01", "source_system": "compliance", "record_type": "register_statement", "asserted_value": "REG-C47-DE01", "observed_date": "2027-01-15", "locator": "compliance://register/REG-C47-DE01", "note": "Complete candidate roster for C47 at DE01 for the authorised planner: TW01"}
+  ]
+}

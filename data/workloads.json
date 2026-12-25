@@ -1,0 +1,49 @@
+{
+  "schema_version": "workloads-v1",
+  "note": "Deterministic B-experiment workload controls. The deeper chain's expected node sequence was fixed before running. No randomisation or seed is used.",
+  "parameters": {
+    "max_depth": 16,
+    "max_rows": 5000
+  },
+  "deeper_chain": {
+    "description": "Six-hop deterministic chain with an off-path dead-end branch and one date-bounded edge.",
+    "expected_nodes_at_2027_01_31": ["W-S1", "W-P1", "W-S2", "W-P2", "W-S3", "W-P3", "W-S4", "W-OUT"],
+    "expected_nodes_at_2027_07_01": [],
+    "as_of_open": "2027-01-31",
+    "as_of_broken": "2027-07-01",
+    "off_path_branch_node": "W-PX",
+    "additions": {
+      "source_records": [
+        {"record_id": "SR-WORKLOAD", "source_system": "workload", "record_type": "synthetic_control", "asserted_value": "W", "observed_date": "2027-01-01", "locator": "workload://b/deeper_chain", "note": "Synthetic B workload chain; not a factory case"}
+      ],
+      "sites": [
+        {"site_id": "W-S1", "name": "Workload Site 1", "country": "XX", "operator_entity_id": "V106", "source_record_id": "SR-WORKLOAD"},
+        {"site_id": "W-S2", "name": "Workload Site 2", "country": "XX", "operator_entity_id": "V106", "source_record_id": "SR-WORKLOAD"},
+        {"site_id": "W-S3", "name": "Workload Site 3", "country": "XX", "operator_entity_id": "V106", "source_record_id": "SR-WORKLOAD"},
+        {"site_id": "W-S4", "name": "Workload Site 4", "country": "XX", "operator_entity_id": "V106", "source_record_id": "SR-WORKLOAD"}
+      ],
+      "parts": [
+        {"part_id": "W-P1", "name": "Workload Part 1", "unit": "units", "source_record_id": "SR-WORKLOAD"},
+        {"part_id": "W-P2", "name": "Workload Part 2", "unit": "units", "source_record_id": "SR-WORKLOAD"},
+        {"part_id": "W-P3", "name": "Workload Part 3", "unit": "units", "source_record_id": "SR-WORKLOAD"},
+        {"part_id": "W-PX", "name": "Workload Off-path Part", "unit": "units", "source_record_id": "SR-WORKLOAD"}
+      ],
+      "orders": [
+        {"order_id": "W-OUT", "customer_entity_id": "V106", "plant_id": "W-S4", "product_part_id": "W-P3", "quantity": 1, "due_date": "2027-02-05", "source_record_id": "SR-WORKLOAD"}
+      ],
+      "edges": [
+        {"edge_id": "EW-01", "subject_id": "W-S1", "predicate": "produces", "object_id": "W-P1", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-WORKLOAD"},
+        {"edge_id": "EW-02", "subject_id": "W-P1", "predicate": "consumed_at", "object_id": "W-S2", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2027-06-01", "source_record_id": "SR-WORKLOAD"},
+        {"edge_id": "EW-03", "subject_id": "W-S2", "predicate": "manufactures", "object_id": "W-P2", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-WORKLOAD"},
+        {"edge_id": "EW-04", "subject_id": "W-P2", "predicate": "consumed_at", "object_id": "W-S3", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-WORKLOAD"},
+        {"edge_id": "EW-05", "subject_id": "W-S3", "predicate": "manufactures", "object_id": "W-P3", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-WORKLOAD"},
+        {"edge_id": "EW-06", "subject_id": "W-P3", "predicate": "required_at", "object_id": "W-S4", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-WORKLOAD"},
+        {"edge_id": "EW-07", "subject_id": "W-S4", "predicate": "assembles", "object_id": "W-OUT", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-WORKLOAD"},
+        {"edge_id": "EW-B1", "subject_id": "W-S2", "predicate": "produces", "object_id": "W-PX", "route_id": null, "valid_from": "2026-01-01", "valid_to": "2028-01-01", "source_record_id": "SR-WORKLOAD"}
+      ],
+      "disruptions": [
+        {"disruption_id": "DSP-W", "site_id": "W-S1", "kind": "site_outage", "valid_from": "2026-01-01", "valid_to": "2028-01-01", "description": "Workload disruption source", "source_record_id": "SR-WORKLOAD"}
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Session brief and private working materials are not public source.
+/HANDOFF.md
+/.local/
+/.env*
+*.pem
+*.key
+/.venv/
+__pycache__/
+node_modules/
+/dist/
