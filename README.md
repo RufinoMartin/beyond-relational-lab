@@ -1,5 +1,7 @@
 # Beyond Relational
 
+**[Open the interactive study →](https://rufinomartin.github.io/beyond-relational-lab/)**
+
 **Our chemical supplier has gone offline. Which orders should we warn customers about?**
 
 You are the planner for a German factory. One order needs 100 controllers. Follow a component back to Taiwan and a chemical back to Japan. Cut that supply line. Then bring a second factory online. **The first path is still broken. Is the order still in trouble?**
